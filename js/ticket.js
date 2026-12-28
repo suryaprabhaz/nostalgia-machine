@@ -47,6 +47,7 @@ const Ticket = (() => {
 
         const dataUrl = canvas.toDataURL('image/png');
         document.getElementById('generated-ticket').src = dataUrl;
+        prepareShare(canvas);
     };
 
     function wrapText(context, text, x, y, maxWidth, lineHeight) {
@@ -64,6 +65,40 @@ const Ticket = (() => {
         context.fillText(line, x, y);
     }
 
+    let shareFile;
+    let revision = 0;
+
+    function prepareShare(canvas) {
+        const button = document.getElementById('share-ticket');
+        const current = ++revision;
+        button.hidden = true;
+        shareFile = null;
+        document.getElementById('share-status').textContent = '';
+        if (!navigator.share || !navigator.canShare) return;
+        canvas.toBlob(blob => {
+            if (!blob || current !== revision) return;
+            const file = new File([blob], 'smile-ticket.png', { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+                shareFile = file;
+                button.hidden = false;
+            }
+        });
+    }
+
+    async function share() {
+        if (!shareFile) return;
+        const status = document.getElementById('share-status');
+        const current = revision;
+        status.textContent = '';
+        try {
+            await navigator.share({ files: [shareFile], title: 'My smile ticket' });
+        } catch (error) {
+            if (current === revision && error.name !== 'AbortError') {
+                status.textContent = 'Sharing unavailable. Use Download Smile instead.';
+            }
+        }
+    }
+
     const download = () => {
         const link = document.createElement('a');
         link.download = `smile-ticket-${Date.now()}.png`;
@@ -71,5 +106,5 @@ const Ticket = (() => {
         link.click();
     };
 
-    return { generate, download };
+    return { generate, download, share };
 })();

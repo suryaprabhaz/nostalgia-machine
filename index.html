@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>₹2 Smile Machine | Digital Nostalgia</title>
     <meta name="description" content="A digital smile machine. Insert ₹2, get a memory.">
 
@@ -15,6 +15,7 @@
 
     <!-- Local Styles -->
     <link rel="stylesheet" href="css/styles.css">
+<style>#share-ticket[hidden]{display:none!important}</style>
 </head>
 
 <body>
@@ -107,9 +108,11 @@
     <!-- Result View -->
     <div id="result-view">
         <div id="ticket-canvas-container">
+            <span id="share-status" role="status"></span>
             <img id="generated-ticket" src="" alt="Your Smile Ticket">
         </div>
         <div class="controls">
+            <button hidden id="share-ticket" class="btn" style="background:var(--rust)" onclick="Ticket.share()">SHARE TICKET</button>
             <button class="btn" onclick="Ticket.download()">DOWNLOAD SMILE</button>
             <button class="btn btn-secondary" onclick="App.reset()">PRINT ANOTHER</button>
         </div>
