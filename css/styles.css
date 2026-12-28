@@ -152,3 +152,11 @@ p.tagline {
 }
 
 @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+#route { display:block; max-width:100%; margin:10px auto 22px; padding:12px; color:#392615; background:#f3dfc2; font:1.1rem Georgia; border-radius:5px }
+#result-view { overflow-y:auto; padding:24px 10px; justify-content:safe center }
+#result-view .controls { flex-wrap:wrap; justify-content:center; gap:10px }
+#result-view .btn { font-size:.88rem; padding:14px 18px }
+#share-status { display:block; text-align:center }
+.btn:focus-visible,select:focus-visible { outline:3px solid #ffdb81; outline-offset:4px }
+@media(max-width:600px){#generated-ticket{max-height:52svh}.controls{max-width:96vw}#payment-trigger .btn{font-size:.88rem}}
