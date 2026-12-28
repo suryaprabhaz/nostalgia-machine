@@ -12,6 +12,4 @@ const CONFIG = {
         iron: 0x2b2b2b,
         gold: 0xffd700
     },
-    // Demo UPI ID — replace with your own before production
-    UPI_ID: "rizzzuu@ybl"
 };

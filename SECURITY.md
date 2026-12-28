@@ -1,7 +1,5 @@
-# Security and Payment Disclaimer
+# Privacy and reporting
 
-The payment flow is a simulation for an interactive-art demonstration. It does not verify bank transactions and must never be presented as a real payment gateway.
+This experience uses a virtual coin only. It never needs a payment, transaction reference, account or bank details. Do not share financial information. The PNG is generated locally. Native sharing passes it to your selected app. The 3D view loads third-party scripts and web fonts.
 
-A real deployment must use a trusted server-side payment provider and server-side verification.
-
-Report security issues privately to the repository owner.
+Report unexpected payment prompts privately to the repository owner and include the page address, browser version and steps. Remove personal details from any screenshots.
